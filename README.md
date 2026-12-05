@@ -19,15 +19,14 @@ Every major platform treats agent credential management as the developer's probl
 A profile of existing OAuth 2.0 standards that enables:
 
 - **Multi-hop delegation chains**: User → Agent A → Agent B → Agent C, with cryptographic attenuation at each hop
-- **Cross-IdP interoperability**: works across Okta, Entra, Google, GitHub, and any OAuth provider
-- **Credential wrapping**: agents never see raw credentials; the Delegation Server exercises them on the agent's behalf
-- **Synchronous cascading revocation**: revocation propagates in under 5 seconds across the entire delegation tree
-- **Capability-shaped tokens**: not "access Google Drive" but "read file X in folder Y until time T with max 10 calls"
-- **Ephemeral agent identity**: no pre-registration; agents bootstrap identity from a `did:key` at instantiation
+- The gateway holds provider credentials and dispatches authorized requests within the provider-granted scope.
+- Revocation invalidates descendants, and the gateway checks current authority at admission.
+- Delegation tokens bind an operation to a specific resource and its constraints.
+- Agents can derive a key-specific identity from `did:key`. Access requires verified authority.
 
 ## Protocol Composition
 
-This protocol is a precise profile of existing standards: no new token formats, no new grant types.
+The protocol profiles existing OAuth standards. The prepared -03 revision also profiles JOSE for durable receipts.
 
 | Standard | Role |
 |----------|------|
