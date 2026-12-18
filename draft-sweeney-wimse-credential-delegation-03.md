@@ -1,7 +1,7 @@
 # Credential Delegation Protocol for AI Agents in Multi-System Environments
 
 - **Internet-Draft** `draft-sweeney-wimse-credential-delegation-03`
-- **Date** 2026-12-05
+- **Date** 2026-12-17
 - **Intended status** Standards Track
 - **Working group** WIMSE
 
@@ -456,6 +456,8 @@ An independently enrolled approval key can provide additional evidence about the
 
 The DS MUST store an immutable record of each consent event, including: Subject identifier, Agent DID, capabilities granted, grant time, expiry, and the full delegation chain context at time of consent. Records and required lineage MUST be retained for at least 90 days and for as long as dependent grants can be used. Historical verification terms for durable receipts are governed by [Durable Receipts](#durable-receipts).
 
+The DS MAY make consent conditional on evidence, bound to the consent event, that a verified, accountable principal stands behind the Subject. The evidence comes from an issuer that the DS accepts and states the assurance at which that issuer established the principal. Where the DS requires such evidence, the consent record MUST also include a reference to it: the issuer, the stated assurance, and a value that only the issuer, or a party the issuer names, can resolve to the principal under a resolution process the issuer publishes. The consent record MUST NOT include any other value from that evidence. This document does not define the form of the evidence or of the reference.
+
 ### Re-Consent Triggers
 
 Consent MUST be re-requested when:
@@ -651,6 +653,7 @@ The following are open for a later revision:
 - Added verified Subject and strict browser approval requirements, policy and handle cutover for enrolled Link deployments, and a description of the XAA requesting-client role.
 - Added DID continuity, pinned WIMSE profiles with client-generated HTTP-signature nonces, local transport freshness, historical evidence and an optional ML-DSA-44 durable receipt alongside the classical profile.
 - Reconciled implementation status with a named SDK source snapshot and retained the scope and provenance of historical Asor tests.
+- Added an optional consent condition on evidence that a verified, accountable principal stands behind the Subject, and the reference to that evidence the consent record then carries.
 
 ## Changes from -01
 {:numbered="false"}
@@ -687,4 +690,4 @@ The following are open for a later revision:
 ## Acknowledgments
 {:numbered="false"}
 
-The design of this protocol draws on UCAN attenuation semantics [UCAN-SPEC](https://github.com/ucan-wg/delegation), the object-capability literature, and ongoing work in the IETF WIMSE and OAuth working groups. Threat modeling was informed by [OWASP-AGENTIC](https://owasp.org/) and [NIST-AGENT-ID](https://www.nccoe.nist.gov/). Rafael Asor's delegation chain draft supplied the constraint vocabulary adopted in -01; Iman Schrock found the defect in the first scope-class proposal; Wes Jackson supplied the per-hop attestation framing in [Delegation Chain Integrity](#chain-integrity); Songbo Bu found the `act`/`client_id` contradiction in the WAG composition text and the requester gap behind [Sub-Delegation Exchange](#sub-delegation-exchange); Caleb Dyer argued for carrying rank order in the token and raised the user-minted deployment shape behind [Chain-Verifiable Profile](#chain-verifiable-profile); Deonte O'dell Watts asked for the revocation limits now stated in [Revocation](#revocation).
+The design of this protocol draws on UCAN attenuation semantics [UCAN-SPEC](https://github.com/ucan-wg/delegation), the object-capability literature, and ongoing work in the IETF WIMSE and OAuth working groups. Threat modeling was informed by [OWASP-AGENTIC](https://owasp.org/) and [NIST-AGENT-ID](https://www.nccoe.nist.gov/). Rafael Asor's delegation chain draft supplied the constraint vocabulary adopted in -01; Iman Schrock found the defect in the first scope-class proposal; Wes Jackson supplied the per-hop attestation framing in [Delegation Chain Integrity](#chain-integrity); Songbo Bu found the `act`/`client_id` contradiction in the WAG composition text and the requester gap behind [Sub-Delegation Exchange](#sub-delegation-exchange); Caleb Dyer argued for carrying rank order in the token and raised the user-minted deployment shape behind [Chain-Verifiable Profile](#chain-verifiable-profile); Deonte O'dell Watts asked for the revocation limits now stated in [Revocation](#revocation); Marc Molas wrote the consent evidence text in [Consent Records](#consent-records).
