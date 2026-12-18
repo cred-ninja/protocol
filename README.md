@@ -19,15 +19,14 @@ Every major platform treats agent credential management as the developer's probl
 A profile of existing OAuth 2.0 standards that enables:
 
 - **Multi-hop delegation chains**: User → Agent A → Agent B → Agent C, with cryptographic attenuation at each hop
-- **Cross-IdP interoperability**: works across Okta, Entra, Google, GitHub, and any OAuth provider
-- **Credential wrapping**: agents never see raw credentials; the Delegation Server exercises them on the agent's behalf
-- **Synchronous cascading revocation**: revocation propagates in under 5 seconds across the entire delegation tree
-- **Capability-shaped tokens**: not "access Google Drive" but "read file X in folder Y until time T with max 10 calls"
-- **Ephemeral agent identity**: no pre-registration; agents bootstrap identity from a `did:key` at instantiation
+- The gateway holds provider credentials and dispatches authorized requests within the provider-granted scope.
+- Revocation invalidates descendants, and the gateway checks current authority at admission.
+- Delegation tokens bind an operation to a specific resource and its constraints.
+- Agents can derive a key-specific identity from `did:key`. Access requires verified authority.
 
 ## Protocol Composition
 
-This protocol is a precise profile of existing standards: no new token formats, no new grant types.
+The protocol profiles existing OAuth standards. The prepared -03 revision also profiles JOSE for durable receipts.
 
 | Standard | Role |
 |----------|------|
@@ -48,6 +47,8 @@ Section 1.2 of the specification positions the protocol against the WIMSE WG's [
 
 | File | Description |
 |------|-------------|
+| [`draft-sweeney-wimse-credential-delegation-03.md`](./draft-sweeney-wimse-credential-delegation-03.md) | Prepared -03 specification for review |
+| [`draft-sweeney-wimse-credential-delegation-02.md`](./draft-sweeney-wimse-credential-delegation-02.md) | Filed -02 |
 | [`draft-sweeney-wimse-credential-delegation-01.md`](./draft-sweeney-wimse-credential-delegation-01.md) | Full protocol specification, prepared -01 (readable rendering of `ietf/draft-sweeney-wimse-credential-delegation-01.mkd`) |
 | [`draft-sweeney-wimse-credential-delegation-00.md`](./draft-sweeney-wimse-credential-delegation-00.md) | Filed -00, kept for reference |
 | [`ietf/`](./ietf/) | kramdown-rfc source of truth (`.mkd`), generated XML and text; see `ietf/README.md` |
